@@ -23,21 +23,29 @@ This is a best-effort mapping, not a perfect NetBeans clone. Zed does not expose
 
 ## Install
 
-Use the repo file directly:
+Clone the repository and symlink the keymap into Zed. This keeps the repo as your single source of truth:
+
+```sh
+git clone https://github.com/dol/zed-netbeans-keymap.git ~/.local/share/zed-netbeans-keymap
+mkdir -p ~/.config/zed
+ln -sf ~/.local/share/zed-netbeans-keymap/keymap.json ~/.config/zed/keymap.json
+```
+
+Or download just the file:
 
 ```sh
 mkdir -p ~/.config/zed
-ln -sf /absolute/path/to/zed-netbeans-keymap/keymap.json ~/.config/zed/keymap.json
+curl -fsSL https://raw.githubusercontent.com/dol/zed-netbeans-keymap/main/keymap.json -o ~/.config/zed/keymap.json
 ```
 
-Or copy it instead:
+With `wget` instead of `curl`:
 
 ```sh
 mkdir -p ~/.config/zed
-cp keymap.json ~/.config/zed/keymap.json
+wget -O ~/.config/zed/keymap.json https://raw.githubusercontent.com/dol/zed-netbeans-keymap/main/keymap.json
 ```
 
-Using a symlink is the better option if you want this repo to stay the single source of truth while you keep tweaking the keymap.
+Use the clone-and-symlink setup if you plan to keep editing the keymap.
 
 ## Included Mappings
 
@@ -75,3 +83,7 @@ Using a symlink is the better option if you want this repo to stay the single so
 
 - NetBeans-style VS Code bindings: `vscode-nb-keybinding`
 - Zed keymap file shipped by this repo: [`keymap.json`](./keymap.json)
+
+## License
+
+Apache-2.0. See [`LICENSE`](./LICENSE).
